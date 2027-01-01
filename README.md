@@ -37,7 +37,7 @@ What it does:
 The API is in [Autodocs/arm-intc.md](Autodocs/arm-intc.md). The same text is in [Autodocs/arm-intc.doc](Autodocs/arm-intc.doc), in
 the NDK layout.
 
-**Status:** 0.3, in development. The interface may still change. Tested on a Raspberry Pi 3B under Emu68 1.0.7:
+**Status:** 0.4, in development. The interface may still change. Tested on a Raspberry Pi 3B under Emu68 1.0.7:
 - `aic-test`: every check passed, alone and next to another driver's servers.
 - From the timer match to the server: about 10 µs on average.
 - The HDMI vertical blank at 60 Hz.

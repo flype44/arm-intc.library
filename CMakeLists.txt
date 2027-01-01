@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.30.0)
-project(arm-intc.library VERSION 0.3.0 LANGUAGES C ASM)
+project(arm-intc.library VERSION 0.4.0 LANGUAGES C ASM)
 
 # "make install" gathers the products in build/install/: libs/ the library for LIBS:, sdk/ what a developer needs
 if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
@@ -57,7 +57,7 @@ target_compile_definitions(arm-intc.library PRIVATE
     AIC_REVISION=${PROJECT_VERSION_MINOR}
 )
 
-# cmake -DAIC_DEBUG=ON: the library says what it does through kprintf() (RawPutChar: "rxnet debug" or Sashimi listen there)
+# cmake -DAIC_DEBUG=ON: the library says what it does through kprintf() (RawPutChar: Sashimi listens there)
 option(AIC_DEBUG "debug messages of the library through kprintf()" OFF)
 if(AIC_DEBUG)
     target_compile_definitions(arm-intc.library PRIVATE AIC_DEBUG)

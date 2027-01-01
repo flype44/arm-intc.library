@@ -107,6 +107,8 @@ arm-intc.library/AIC_RemIntServer
 	...". A call without a version in its NAME has been there since 0.3.
 
 	0.3 09.11.2026 First version.
+	0.4 01.01.2027 The library is not expunged when it was started from
+	                 the ROM: OpenLibrary() failed after an "Avail FLUSH".
 
 arm-intc.library/AIC_AddIntServer           arm-intc.library/AIC_AddIntServer
 

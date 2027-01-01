@@ -17,7 +17,8 @@
 #include "base.h"
 
 /*
-    Called by the system with the base in A6, to remove the library: when the memory runs short ("Avail FLUSH") or on request. Done at
+    Called by the system with the base in A6, to remove the library: when the memory runs short ("Avail FLUSH") or on request. Never
+    done for a library that is a resident of the ROM (no seglist): nothing could bring it back. For one loaded from a file, done at
     once if nobody has it open and no line has a server, else later (the Close of the last opener). Gives the seglist to unload, or 0.
     A server belongs to an opener: with the library closed by everybody, none should be left. One that is left (a driver that did not
     take it off) keeps the library, whose dispatcher still calls it. The reset guard is removed last; it cannot be when a program
@@ -28,6 +29,13 @@ ULONG AIC_LibExpunge(
 {
     struct ExecBase *SysBase = base->aib_SysBase;
     BPTR seglist = 0;
+
+    /* Started from the ROM: there is no seglist to give back and nothing could load the library again, so OpenLibrary() would fail
+       until the next reset. It stays, with its reset guard. */
+    if (base->aib_SegList == 0)
+    {
+        return 0;
+    }
 
     if (base->aib_Lib.lib_OpenCnt == 0 && base->aib_ServerCount == 0 && (!base->aib_Guarded || reset_guard_remove(&base->aib_ResetGuard)))
     {

@@ -10,7 +10,7 @@
 #ifndef LIBRARIES_ARM_INTC_H
 #define LIBRARIES_ARM_INTC_H
 /*
-**	$VER: arm-intc.h 0.3
+**	$VER: arm-intc.h 0.4
 **
 **	Public definitions of "arm-intc.library", the interrupt controller of the ARM side of the BCM2837 family
 **	(Raspberry Pi 3B, 3B+, 3A+, Zero 2 W, CM3) for PiStorm / Emu68: exec interrupt servers on the lines of the

@@ -65,7 +65,7 @@ struct ArmIntcBase *AIC_LibInit(
     return base;
 }
 
-/* The debug output of the library goes through exec.library/RawPutChar() only: whoever listens there gets it (Sashimi, or "rxnet debug").
+/* The debug output of the library goes through exec.library/RawPutChar() only: whoever listens there gets it (Sashimi, for example).
    RawDoFmt() is given a procedure of its own and not NULL: with NULL it writes into the memory that PutChData points to. SysBase travels
    in PutChData (A3), so that nothing is kept in a global. */
 static void putch(REGARG(UBYTE data, "d0"), REGARG(struct ExecBase *SysBase, "a3"))

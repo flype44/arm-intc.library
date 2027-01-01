@@ -63,6 +63,7 @@ A line must not be shared that way. When a server of this library is added to a 
 | Version | Date | Changes |
 |---|---|---|
 | 0.3 | 09.11.2026 | First version. |
+| 0.4 | 01.01.2027 | The library is not expunged when it was started from the ROM: OpenLibrary() failed after an "Avail FLUSH". |
 
 ## AIC_AddIntServer
 

@@ -1,4 +1,4 @@
-==id $Id: arm-intc_lib.sfd 0.3 $
+==id $Id: arm-intc_lib.sfd 0.4 $
 * "arm-intc.library"
 ==base _ArmIntcBase
 ==basetype struct Library *
